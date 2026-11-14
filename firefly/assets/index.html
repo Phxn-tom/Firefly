@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b100e">
+  <title>Firefly — AI Security Workspace</title>
+  <script>try { document.documentElement.dataset.theme = localStorage.getItem("firefly-theme") === "dark" ? "dark" : "light"; } catch { document.documentElement.dataset.theme = "light"; }</script>
+  <link rel="stylesheet" href="/app.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#overview" aria-label="Firefly overview">
+      <span class="brand-mark" aria-hidden="true">
+        <svg class="brand-symbol" viewBox="0 0 40 40" focusable="false">
+          <path class="symbol-wing" d="M18 14 6.2 7.7 3.5 11.2 16.4 18.2ZM22 14l11.8-6.3 2.7 3.5-12.9 7.8ZM17.2 20 7.4 23.8 4.8 30l12.8-5.7ZM22.8 20l9.8 3.8 2.6 6.2-12.8-5.7Z"/>
+          <path class="symbol-vein" d="m7 11 9.4 5.7M33 11l-9.4 5.7M8 27l8.4-3.8M32 27l-8.4-3.8"/>
+          <path class="symbol-body" d="M20 11.5c-2 2.2-2.8 5-2.8 8.3 0 4.5 1.3 8.7 2.8 12.4 1.5-3.7 2.8-7.9 2.8-12.4 0-3.3-.8-6.1-2.8-8.3Z"/>
+          <circle class="symbol-core" cx="20" cy="8" r="2.1"/>
+          <path class="symbol-antenna" d="M18.8 6.8 15.2 3.5M21.2 6.8l3.6-3.3"/>
+          <path class="symbol-glow" d="m20 30.5-2.1 4.1L20 38l2.1-3.4Z"/>
+        </svg>
+      </span>
+      <span class="brand-name">FIREFLY<small>AI SECURITY WORKSPACE</small></span>
+    </a>
+    <nav class="primary-nav" aria-label="Main navigation">
+      <button class="nav-item active" data-view="overview">Overview</button>
+      <button class="nav-item" data-view="traces">Trace manager</button>
+      <button class="nav-item" data-view="experiments">Experiments</button>
+      <button class="nav-item" data-view="model">Model lab</button>
+      <button class="nav-item" data-view="chat">Chat</button>
+      <button class="nav-item" data-view="sandbox">Sandbox</button>
+    </nav>
+    <div class="top-status"><span class="status-dot"></span><span>LOCAL WORKSPACE</span><small id="db-label">SQLite · local</small></div>
+    <button class="top-theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode" aria-pressed="false">
+      <svg class="theme-icon theme-icon-moon" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.7 12.8A7.2 7.2 0 0 1 7.2 3.3a7.2 7.2 0 1 0 9.5 9.5Z"/><path d="M13.8 3.2v3.2M12.2 4.8h3.2"/></svg>
+      <svg class="theme-icon theme-icon-sun" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3.2"/><path d="M10 1.8v2M10 16.2v2M1.8 10h2M16.2 10h2M4.2 4.2l1.4 1.4m8.8 8.8 1.4 1.4m0-11.6-1.4 1.4m-8.8 8.8-1.4 1.4"/></svg>
+    </button>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Trace vault">
+      <div class="vault-heading">
+        <div class="vault-title"><span class="eyebrow">EVIDENCE</span><h2>Trace vault <span id="trace-count" class="count">0</span></h2></div>
+        <div class="vault-controls">
+          <button class="icon-button vault-toggle" id="vault-toggle" type="button" title="Collapse trace vault" aria-label="Collapse trace vault" aria-expanded="true">‹</button>
+          <button class="icon-button" id="import-button" type="button" title="Import a trace" aria-label="Import trace">＋</button>
+        </div>
+        <input id="trace-file" class="visually-hidden" type="file" accept=".json,application/json">
+      </div>
+      <label class="search-wrap"><span>⌕</span><input id="trace-search" type="search" placeholder="Search trace IDs" autocomplete="off"></label>
+      <div class="vault-filters">
+        <select id="trace-kind" aria-label="Filter traces by event"><option value="all">All traces</option><option value="untrusted">Has untrusted input</option><option value="models">Has model events</option><option value="tools">Has tool events</option></select>
+        <select id="trace-sort" aria-label="Sort traces"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="events">Most events</option></select>
+      </div>
+      <div id="trace-list" class="trace-list" role="listbox" aria-label="Saved traces"></div>
+      <div class="sidebar-footer"><span class="status-dot"></span><span>Stored on this device</span></div>
+    </aside>
+
+    <main id="workspace" class="workspace" tabindex="-1">
+      <div class="loading-state">Connecting to your local trace vault…</div>
+    </main>
+  </div>
+
+  <dialog id="operation-dialog" class="operation-dialog"><div id="operation-content"></div></dialog>
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+</body>
+</html>

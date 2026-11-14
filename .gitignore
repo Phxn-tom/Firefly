@@ -1,0 +1,15 @@
+.venv/
+.firefly/
+venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.sqlite3
+*.db
+*.log
+.env
+.env.*
+.DS_Store
+dist/
+build/
+*.egg-info/
