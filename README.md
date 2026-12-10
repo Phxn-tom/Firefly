@@ -2,6 +2,8 @@
 
 Firefly is a local-first toolkit for inspecting how untrusted content moves through AI agent traces and what actions follow. It records provenance evidence and presents possible influence paths. A recorded path is not proof that content caused a model decision.
 
+Firefly is an independent project and is not affiliated with or endorsed by other organizations or products named Firefly.
+
 **Current status:** local trace storage, native Ollama chat adapter, explicit instrumentation helpers, offline playback/model re-query, local web workspace, an optional MLX LoRA prompt-injection detector workflow, Docker sandbox runner, and provenance analysis are implemented. Tool execution remains opt-in and disabled by the replay/test workflows.
 
 ## Requirements
@@ -86,6 +88,10 @@ For application instrumentation, wrap a function with `@instrument_function(reco
 `sandbox-run` requires Docker to be installed and running and an image already present locally. By default it mounts no host workspace. If `--workspace DIR` is supplied, only that directory is mounted read-only. It disables networking, uses a non-root UID, drops capabilities, makes the root filesystem read-only, applies memory/CPU/process limits, and caps captured output. It fails closed if Docker is unavailable; it never falls back to host execution. Successful runs are saved as Firefly traces by default; pass `--no-record` to skip persistence. Runtime validation has confirmed the local Docker runner starts the process as an unprivileged user. Unit tests cover the isolation flags, output handling, timeout cleanup, and trace persistence.
 
 Use `python -m firefly.cli --help` if you have not installed the console entry point yet. The database path defaults to `.firefly/firefly.sqlite3` in the current directory. Treat trace content as sensitive; Firefly keeps it in the selected local database and does not transmit it.
+
+## License and third-party material
+
+The project source and documentation are licensed under the [MIT License](LICENSE). Contributions are covered by the same license. The bundled terminal emblem is an original simple firefly illustration created for this project. Ollama, MLX-LM, and model weights are separate projects with their own licenses and terms; review those before installing or redistributing them. The included sample data is synthetic.
 
 ## Trace format (schema version 1)
 
